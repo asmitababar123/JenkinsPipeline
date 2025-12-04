@@ -1,0 +1,13 @@
+
+for setting up the sender mailId for email function (only when gamil is the sender)
+https://www.youtube.com/watch?v=IWxwWFTlTUQ
+
+for understanding how to implement composite key in springboot, follow the video
+https://youtu.be/-am-wn-kf2s?si=qa2-dTZs4bBY-_R_ 
+this video does not override equals() and hashcode() method 
+as per chatgpt it should be overriden else sometimes it returns wrong result
+
+
+the logger implementation is from following reference:
+https://youtu.be/bphMYrTv8pA?si=bzAif0wiuwzQ1Mcq     (Engineering Digest) 
+

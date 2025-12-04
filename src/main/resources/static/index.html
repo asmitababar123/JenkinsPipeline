@@ -1,0 +1,176 @@
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.js"></script>
+    <!--
+		// This is the Original Script...... from youtube reference
+		
+    <script type="text/javascript">
+            var stompClient = null;
+            var privateStompClient = null;
+
+
+			// creating a webSocket Communication
+            var socket = new SockJS('/ws');
+            // creating a stomp client that runs over the websocket
+            stompClient = Stomp.over(socket);
+            
+            // subscribing to notifications 
+            //stompClient.connect({}, function(frame) {
+            stompClient.connect({}, function() {
+                //console.log(frame);
+                stompClient.subscribe('/all/messages', function(result) {
+                //stompClient.subscribe('/all/application', function(result) {
+					// result is the data from backend , now we have to show it on the webpage using Show() method
+					
+					console.log(result.body);
+                    show(JSON.parse(result.body));
+                });
+            });
+
+//            socket = new SockJS('/ws');
+//            privateStompClient = Stomp.over(socket);
+//            privateStompClient.connect({}, function(frame) {
+//                    console.log(frame);
+//                    privateStompClient.subscribe('/user/specific', function(result) {
+//                    console.log(result.body)
+//                        show(JSON.parse(result.body));
+//                    });
+//                });
+
+ 			// this is called on button click of sendMessage()
+            function sendMessage() {
+                var text = document.getElementById('text').value;
+                stompClient.send("/app/application", {},
+                  JSON.stringify({'text':text}));
+            }
+
+//             function sendPrivateMessage() {
+//                var text = document.getElementById('privateText').value;
+//                var to = document.getElementById('to').value;
+//                stompClient.send("/app/private", {},
+//                  JSON.stringify({'text':text, 'to':to}));
+//            }
+            
+// This is the show() Method to parse the message from backend:
+            function show(message) {
+                var response = document.getElementById('messages');
+                var p = document.createElement('p');
+                
+                p.innerHTML= "message: "  + message.text;
+                console.log(message);
+                response.appendChild(p);
+            }
+            
+        </script>
+        
+        -->
+        <!-- This is the script referenced from 'spring-boot-websocket-example' provided by sir  -->
+	<script type="text/javascript">
+            var stompClient = null;
+            var privateStompClient = null;
+
+
+			// creating a webSocket Communication
+            var socket = new SockJS('/websocket-example');
+            // creating a stomp client that runs over the websocket
+            stompClient = Stomp.over(socket);
+            
+            // subscribing to notifications 
+            //stompClient.connect({}, function(frame) {
+            stompClient.connect({}, function() {
+                //console.log(frame);
+                stompClient.subscribe('/topic/user', function(result) {
+                //stompClient.subscribe('/all/application', function(result) {
+					// result is the data from backend , now we have to show it on the webpage using Show() method
+					
+					console.log(result.body);
+                    show(JSON.parse(result.body).content);
+                    //show(JSON.parse(result.body));
+                });
+            });
+
+//            socket = new SockJS('/ws');
+//            privateStompClient = Stomp.over(socket);
+//            privateStompClient.connect({}, function(frame) {
+//                    console.log(frame);
+//                    privateStompClient.subscribe('/user/specific', function(result) {
+//                    console.log(result.body)
+//                        show(JSON.parse(result.body));
+//                    });
+//                });
+
+ 			// this is called on button click of sendMessage()
+            function sendMessage() {
+                var text = document.getElementById('text').value;
+                stompClient.send("/app/application", {},
+                  JSON.stringify({'text':text}));
+            }
+
+//             function sendPrivateMessage() {
+//                var text = document.getElementById('privateText').value;
+//                var to = document.getElementById('to').value;
+//                stompClient.send("/app/private", {},
+//                  JSON.stringify({'text':text, 'to':to}));
+//            }
+            
+// This is the show() Method to parse the message from backend:
+//            function show(message) {
+//                var response = document.getElementById('messages');
+//                var p = document.createElement('p');
+//                
+//                p.innerHTML= "message: "  + message.text;
+//                console.log(message);
+//                response.appendChild(p);
+//            }
+            function show(message) {
+				var response = document.getElementById('messages');
+				var p = document.createElement('p');
+				//p.innerHTML= "message: "  + message.text;
+				p.textContent = "Message: " + message;
+				response.appendChild(p);
+                //$("#userinfo").append("<tr><td>" + message + "</td></tr>");
+            }
+            
+        </script>        
+        
+        
+</head>
+<body>
+<div>
+    <div>
+	<!--Whenever this button is clicked, it sends the messaage in text box with id='text', via sendMessage() fun-->
+        <button id="sendMessage" onclick="sendMessage();">Send</button>
+        <input type="text" id="text" placeholder="Text"/>
+    </div>
+    <br />
+    <!--
+    <div>
+        <button id="sendPrivateMessage" onclick="sendPrivateMessage();">Send Private</button>
+        <input type="text" id="privateText" placeholder="Private Message"/>
+        <input type="text" id="to" placeholder="To"/>
+    </div>
+    -->
+    <br />
+    <br />
+    <br />
+	<!--message section , show() will display its contents here-->
+	
+        <div id="messages"></div>
+        <table >
+             <thead>
+               <tr>
+                 <th>New Request</th>
+                    
+   
+                    
+               </tr>
+             </thead>
+             <tbody id="userinfo">
+             </tbody>
+         </table>
+
+</div>
+
+</body>
+</html>

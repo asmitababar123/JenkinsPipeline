@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+	
+	<Appenders>
+		<!-- Console Appender -->
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout pattern="%d{dd-MM-yyyy HH:mm:ss} [%t] %-5level %logger{36} - %msg%n" />
+		</Console>
+		
+		<!-- Rolling File Appender -->
+        <RollingFile name="RollingFileLogger"
+                     fileName="codebook-application-log/fetchDailyPlannedOutage.log"
+                     filePattern="codebook-application-log/fetchDailyPlannedOutage-%d{dd-MM-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{dd-MM-yyyy HH:mm:ss} [%t] %-5level %logger{36} - %msg%n" />
+            <Policies>
+                <!-- Roll logs daily -->
+                <!-- <TimeBasedTriggeringPolicy /> -->
+                <!-- Roll logs when file size exceeds 10MB -->
+                <SizeBasedTriggeringPolicy size="10MB" />
+            </Policies>
+        </RollingFile>
+	</Appenders>
+	
+	<Loggers>
+		<Root level="info">
+			<AppenderRef ref="Console" />
+			<AppenderRef ref="RollingFileLogger" />
+		</Root>
+	</Loggers>
+	
+</Configuration>

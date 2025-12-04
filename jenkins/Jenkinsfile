@@ -1,0 +1,58 @@
+pipeline {
+    agent any
+    
+    tools {
+        jdk 'OpenJDK-11'
+        maven 'Maven3'
+    }
+    
+    environment {
+        TZ = 'GMT'
+         DOCKER_USERNAME = 'thakres955'
+        DOCKER_PASSWORD = 'Shubham@955'
+        
+    }
+    
+    stages {
+        stage('SCM') {
+            steps {
+                
+                git branch: 'tshubham', credentialsId: 'Git_crendential', url: 'http://cdacmumbai-gitlab.cdacmumbai.in/ssingh/codebook-operator-be.git'
+            }
+        }
+        ///////////////////////////////////////////////////////////////
+        
+        stage('Compile build and run') { 
+            steps {
+                sh '''
+                    export TZ=GMT
+                    pwd
+                    
+                    mvn clean install -DskipTests
+
+                    cd target
+
+                    cp codebook-operator-be-0.0.1-SNAPSHOT.jar /var/deployment/
+
+                
+                    pwd
+
+                    cd /var/deployment
+                    
+                    nohup java -jar codebook-operator-be-0.0.1-SNAPSHOT.jar > output.log 2>&1 &
+
+                    echo "Application started with PID: $!"
+
+
+    
+                   
+                '''
+
+            }
+        }
+        ///////////////////////////////////////////////////////////////////////
+        
+       
+        
+    }
+}
